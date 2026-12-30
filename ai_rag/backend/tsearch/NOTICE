@@ -1,0 +1,82 @@
+Third-party text search data bundled in this directory
+======================================================
+
+ms_my.affix, ms_my.dict
+-----------------------
+Malaysian Malay (ms-MY) hunspell dictionary, derived from the Dewan Bahasa dan
+Pustaka (DBP) / MIMOS Open Source R&D localisation word list. The affix file
+header credits Benitius Brevoort (original Indonesian affix file) and
+osslocalize@mimos.my, and states that the work was released under the GNU
+General Public License on 3 March 2019.
+
+  Upstream project : https://github.com/SyafiqHadzir/Hunspell-MS
+  Upstream files   : ms_MY.aff, ms_MY.dic
+  Fetched from     : https://raw.githubusercontent.com/SyafiqHadzir/Hunspell-MS/master/ms_MY.aff
+                     https://raw.githubusercontent.com/SyafiqHadzir/Hunspell-MS/master/ms_MY.dic
+                     (the "main" and "master" branches serve byte-identical files;
+                      verified with cmp on the retrieval date)
+  Retrieved on     : 2026-08-25
+  Licence          : GNU General Public License v3.0 (GPL-3.0), as declared by
+                     the upstream repository and by the affix file header.
+  Licence text     : https://www.gnu.org/licenses/gpl-3.0.html
+
+  Upstream SHA-256 : 779a5d93db80c0f89e77242604dd14edf9f45d409637f5c2feed40ce39322fb0  ms_MY.aff
+                     887cae28c8b1e5550dc4e3c6815bc98221d6e4aa730a198ac5e5adc82acb6e83  ms_MY.dic
+
+Do NOT substitute hunspell-id (Indonesian). Indonesian is explicitly excluded
+from this project: its orthography and affix inventory differ from Malaysian
+Malay and it degrades stemming for PTPTN terminology.
+
+Conversion applied
+------------------
+PostgreSQL requires UTF-8 tsearch_data files with the extensions .affix and
+.dict, and reads the encoding declared by the affix file's SET directive.
+
+  iconv -f ISO-8859-1 -t UTF-8 ms_MY.aff | sed 's/^SET ISO8859-1$/SET UTF-8/' > ms_my.affix
+  iconv -f ISO-8859-1 -t UTF-8 ms_MY.dic > ms_my.dict
+
+The upstream files contain only US-ASCII bytes, so the transcoding is a no-op
+and the converted .dict is byte-identical to the upstream .dic apart from the
+first line and one repaired entry (see below). Only three edits were made:
+
+  1. affix line 30: "SET ISO8859-1" -> "SET UTF-8".
+  2. dict line 1: the upstream header "#30843" (a commented, and stale, entry
+     count) was replaced with the plain entry count "30856", which is the
+     count hunspell and PostgreSQL expect on the first line. No dictionary
+     entry was added or removed; the file holds 30856 entries.
+  3. dict line 491: "a/l" -> "a". The affix file declares "FLAG long", so every
+     flag is exactly two characters and a one-character flag set is malformed.
+     PostgreSQL parses a word's flag set lazily, on the first lookup of that
+     word, so the broken entry did not fail at dictionary load: it raised
+     `ConfigFileError: invalid affix flag "l" with "long" flag value` only when
+     text containing the standalone token "a" was indexed — i.e. on the first
+     English document ingested. The word is kept, its malformed flag dropped
+     (upstream "a/l" is the abbreviation for "anak lelaki"; the flag referenced
+     no declared affix). This is the ONLY odd-length flag set in the file
+     (audited across all 30856 entries).
+
+Converted SHA-256:
+  437ae5d8369968aabbb3e99bbcef05d27f4bc332968e31d00af4481b9f0ae9d4  ms_my.affix
+  725b9bc0100f409be626f222be3f1eb3661e9ba753fa7162eb6e2ba36851d73c  ms_my.dict
+
+malay.stop
+----------
+Authored for this project (no third-party licence applies): Malay function
+words used as stopwords by the "malay" text search configuration. Multi-word
+entries from the design document ("oleh itu") are split into their component
+words, because PostgreSQL stopword files are matched one lexeme per line.
+
+Installation
+------------
+deploy/install.sh copies all three files into the cluster's tsearch_data
+directory, which is the only place PostgreSQL will look for them:
+
+  sudo install -m 644 backend/tsearch/ms_my.affix \
+                      backend/tsearch/ms_my.dict \
+                      backend/tsearch/malay.stop \
+                      /usr/share/postgresql/16/tsearch_data/
+
+Because these files are GPL-3.0, they are redistributed here unmodified in
+substance; the GPL applies to the dictionary data only and does not extend to
+the application source in this repository, which merely reads them at runtime
+through PostgreSQL.

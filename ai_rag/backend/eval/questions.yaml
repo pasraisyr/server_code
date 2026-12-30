@@ -1,0 +1,173 @@
+# Set soalan penilaian dwibahasa / Bilingual evaluation question set.
+#
+# Dibaca oleh `python -m app.scripts.eval --set eval/questions.yaml`.
+# Read by `python -m app.scripts.eval --set eval/questions.yaml`.
+#
+# Setiap entri: id, question, lang (ms|en), expected_document_ids, expected_answer.
+# `expected_document_ids` sengaja dibiarkan kosong: pengendali mesti mengisi id dokumen
+# yang betul bagi korpus mereka sendiri (lihat /admin/documents atau
+# `SELECT id, title FROM documents WHERE status='ready'`). Pasangan tanpa id dokumen
+# masih dinilai untuk keserupaan jawapan, tetapi tidak menyumbang kepada recall/MRR.
+#
+# `expected_document_ids` is intentionally empty: operators fill in the correct document
+# ids for their own corpus (see /admin/documents or
+# `SELECT id, title FROM documents WHERE status='ready'`). Pairs without document ids are
+# still scored for answer similarity but do not contribute to recall/MRR.
+
+- id: q001
+  question: Bagaimanakah cara memohon pinjaman pendidikan PTPTN untuk pengajian peringkat diploma?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen panduan permohonan
+  expected_answer: >-
+    Permohonan pinjaman pendidikan PTPTN dibuat secara dalam talian melalui portal PTPTN.
+    Pemohon perlu mendaftar akaun, membuka akaun simpanan yang ditetapkan, mengisi borang
+    permohonan dalam tempoh yang dibenarkan bagi kemasukan pengajian, dan memuat naik
+    dokumen sokongan seperti surat tawaran daripada institusi, kad pengenalan dan maklumat
+    pendapatan keluarga. Keputusan permohonan boleh disemak semula melalui portal.
+
+- id: q002
+  question: What are the eligibility requirements for a PTPTN education loan?
+  lang: en
+  expected_document_ids: []  # fill in the eligibility policy document ids
+  expected_answer: >-
+    An applicant must be a Malaysian citizen, hold a confirmed place on a programme and at
+    an institution recognised by PTPTN, be within the age limit set for the study level,
+    have opened the required savings account, and must not be in default on an earlier
+    PTPTN loan or be receiving another full scholarship or sponsorship for the same
+    programme.
+
+- id: q003
+  question: Bilakah bayaran balik pinjaman PTPTN perlu dimulakan selepas tamat pengajian?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen terma bayaran balik
+  expected_answer: >-
+    Bayaran balik bermula selepas tempoh tangguh yang diberikan berakhir, iaitu dikira
+    daripada tarikh peminjam dijangka tamat pengajian. Jadual bayaran balik dikeluarkan
+    kepada peminjam dan bayaran boleh dibuat secara potongan gaji, arahan tetap, perbankan
+    internet, atau di kaunter dan ejen kutipan yang dilantik.
+
+- id: q004
+  question: How can I check my outstanding PTPTN loan balance and repayment schedule?
+  lang: en
+  expected_document_ids: []  # fill in the repayment / e-services document ids
+  expected_answer: >-
+    Borrowers check the outstanding balance and repayment schedule through the myPTPTN
+    portal or mobile application after logging in with their identity card number, and the
+    same information can be obtained at any PTPTN branch counter or through the PTPTN
+    contact centre.
+
+- id: q005
+  question: Apakah perbezaan antara SSPN Prime dan Simpan SSPN?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen produk SSPN
+  expected_answer: >-
+    Kedua-duanya skim simpanan pendidikan PTPTN. Simpan SSPN ialah skim simpanan asas yang
+    menawarkan dividen, pelepasan cukai pendapatan bagi simpanan bersih anak, dan
+    perlindungan takaful bagi pendeposit yang memenuhi syarat. SSPN Prime pula merupakan
+    skim patuh Syariah dengan struktur pengagihan keuntungan dan manfaat perlindungan
+    tersendiri, serta syarat kelayakan pendeposit yang berbeza.
+
+- id: q006
+  question: Apakah diskaun yang ditawarkan kepada peminjam yang menjelaskan pinjaman PTPTN?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen pengumuman diskaun
+  expected_answer: >-
+    PTPTN menawarkan diskaun bagi penyelesaian penuh baki pinjaman secara sekali gus,
+    diskaun bagi bayaran balik melalui potongan gaji atau arahan tetap yang konsisten
+    dalam tempoh yang ditetapkan, dan diskaun kepada peminjam yang menamatkan pengajian
+    dengan kepujian kelas pertama tertakluk kepada syarat dan tempoh tawaran yang
+    diumumkan.
+
+- id: q007
+  question: When is the PTPTN loan disbursed to the student and to the institution?
+  lang: en
+  expected_document_ids: []  # fill in the disbursement procedure document ids
+  expected_answer: >-
+    After the loan agreement is stamped and accepted, PTPTN pays the tuition portion
+    directly to the institution and credits the maintenance portion to the student's
+    registered bank account by semester or by instalment, provided the institution has
+    confirmed that the student is still actively enrolled.
+
+- id: q008
+  question: Bagaimanakah cara memohon penangguhan bayaran balik pinjaman kerana kehilangan pekerjaan?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen penangguhan / penjadualan semula
+  expected_answer: >-
+    Peminjam boleh mengemukakan permohonan penangguhan atau penjadualan semula bayaran
+    balik melalui portal myPTPTN atau di cawangan PTPTN, disertakan dokumen sokongan
+    seperti surat penamatan pekerjaan, penyata pendapatan dan pengesahan status. PTPTN
+    akan menilai permohonan dan boleh menawarkan tempoh tangguh atau jumlah ansuran yang
+    dikurangkan bagi tempoh tertentu.
+
+- id: q009
+  question: What action does PTPTN take against borrowers who do not repay their loans?
+  lang: en
+  expected_document_ids: []  # fill in the enforcement / legal action document ids
+  expected_answer: >-
+    PTPTN first issues reminders and offers rescheduling. Persistent default may lead to
+    listing with the central credit reference system, civil court action to recover the
+    debt, and in accordance with the applicable regulations a travel restriction. The
+    action is lifted once the borrower settles the arrears or signs and honours a new
+    repayment arrangement.
+
+- id: q010
+  question: Apakah syarat penukaran pinjaman PTPTN kepada dermasiswa atau pengecualian bayaran balik?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen dasar penukaran dermasiswa
+  expected_answer: >-
+    Peminjam yang memperoleh keputusan cemerlang seperti Ijazah Sarjana Muda dengan
+    kepujian kelas pertama daripada institusi yang diiktiraf, dalam tempoh pengajian
+    normal dan memenuhi syarat yang diumumkan, boleh memohon penukaran pinjaman kepada
+    dermasiswa iaitu pengecualian bayaran balik. Permohonan dikemukakan bersama transkrip
+    dan surat pengesahan tamat pengajian dalam tempoh yang ditetapkan selepas konvokesyen.
+
+- id: q011
+  question: How do I contact PTPTN for help with my loan or savings account?
+  lang: en
+  expected_document_ids: []  # fill in the contact channel document ids
+  expected_answer: >-
+    PTPTN can be reached through its contact centre telephone line, the official e-mail
+    and online enquiry form on ptptn.gov.my, the myPTPTN portal and mobile application,
+    the official social media channels, and in person at any PTPTN branch or state office
+    during working hours.
+
+- id: q012
+  question: Apakah dokumen yang diperlukan untuk membuka akaun Simpan SSPN bagi anak?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen panduan pembukaan akaun SSPN
+  expected_answer: >-
+    Pembukaan akaun memerlukan kad pengenalan pendeposit, surat beranak atau kad
+    pengenalan anak sebagai penerima manfaat, maklumat perhubungan dan deposit permulaan
+    minimum yang ditetapkan. Akaun boleh dibuka secara dalam talian melalui portal atau
+    aplikasi myPTPTN, di kaunter PTPTN, atau melalui ejen yang dilantik.
+
+- id: q013
+  question: Can I still apply for a PTPTN loan if I already received one for an earlier programme?
+  lang: en
+  expected_document_ids: []  # fill in the multiple-application policy document ids
+  expected_answer: >-
+    A further loan is possible for a higher level of study provided the earlier loan is
+    not in default, the repayment record is satisfactory or the outstanding amount has
+    been settled, and the new programme and institution are recognised by PTPTN. The total
+    financing a borrower may receive is subject to the limits set for each level of study.
+
+- id: q014
+  question: Bagaimanakah kadar upah urus atau caj perkhidmatan pinjaman PTPTN dikira?
+  lang: ms
+  expected_document_ids: []  # isi id dokumen terma pembiayaan / upah urus
+  expected_answer: >-
+    Pinjaman pendidikan PTPTN dikenakan upah urus mengikut kadar tahunan yang ditetapkan
+    atas baki pinjaman dan bukan faedah berkompaun. Kadar tersebut dinyatakan dalam
+    perjanjian pinjaman peminjam, dan jumlah keseluruhan yang perlu dibayar balik
+    ditunjukkan dalam penyata akaun serta jadual bayaran balik di portal myPTPTN.
+
+- id: q015
+  question: What happens to my PTPTN loan if I withdraw from or change my course?
+  lang: en
+  expected_document_ids: []  # fill in the withdrawal / course change document ids
+  expected_answer: >-
+    The borrower must notify PTPTN and the institution immediately. Disbursement stops
+    from the effective date, any amount paid for a period not attended is recoverable, and
+    the amount already released becomes repayable under the normal repayment terms. A
+    change of programme or institution requires a fresh eligibility assessment and, where
+    approved, a new or amended loan agreement.

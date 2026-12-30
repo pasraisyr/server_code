@@ -1,0 +1,9 @@
+[project]
+name = "mom"
+version = "0.1.0"
+description = "Teams meeting audio to minit mesyuarat, on-prem"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

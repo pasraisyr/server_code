@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Pentadbir{% endblock %}
+{% block head %}<script src="{{ base }}/static/admin.js" defer></script>{% endblock %}
+{% block main %}
+<h1>Pentadbir</h1>
+
+<h2>Pengguna</h2>
+<table class="list" id="users"><thead><tr><th>Nama pengguna</th><th>Nama</th><th>Peranan</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+<form id="new-user" class="card" style="margin-top:1rem">
+  <h3>Tambah pengguna</h3>
+  <div class="grid">
+    <div><label for="nu-username">Nama pengguna</label><input id="nu-username" required pattern="[a-z0-9._\-]{3,40}"></div>
+    <div><label for="nu-name">Nama penuh</label><input id="nu-name" required></div>
+    <div><label for="nu-password">Kata laluan sementara <span class="hint">min. 10 aksara</span></label><input id="nu-password" type="password" minlength="10" required autocomplete="new-password"></div>
+    <div><label for="nu-role">Peranan</label><select id="nu-role"><option value="user">Pengguna</option><option value="admin">Pentadbir</option></select></div>
+  </div>
+  <div class="actions" style="margin-top:1rem"><button class="primary" type="submit">Tambah</button></div>
+</form>
+
+<h2>Import Microsoft Teams</h2>
+<p class="muted small">Rakaman mesyuarat yang dianjurkan oleh penganjur di bawah dimuat turun secara automatik setiap 5 minit (rakaman 7 hari terakhir) dan diproses menjadi minit. Setiap penganjur perlu diberi polisi akses aplikasi Teams oleh pentadbir Microsoft 365. Mesyuarat yang diimport dimiliki oleh pengguna yang dipilih.</p>
+<table class="list" id="teams"><thead><tr><th>Penganjur</th><th>Pemilik mesyuarat</th><th>Diimport</th><th>Semakan terakhir</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+<form id="new-teams" class="card" style="margin-top:1rem">
+  <h3>Tambah penganjur</h3>
+  <div class="grid">
+    <div><label for="nt-upn">E-mel penganjur Teams</label><input id="nt-upn" type="email" required placeholder="nama@ptptn.gov.my"></div>
+    <div><label for="nt-owner">Pemilik mesyuarat dalam sistem ini</label><select id="nt-owner" required></select></div>
+  </div>
+  <div class="actions" style="margin-top:1rem"><button class="primary" type="submit">Tambah</button></div>
+</form>
+
+<h2>Glosari</h2>
+<p class="muted small">Istilah, akronim dan nama khas PTPTN, satu setiap baris (baris bermula dengan # diabaikan). Model menggunakan senarai ini untuk mengeja dengan betul dan membetulkan perkataan yang tersalah dengar. Berkuat kuasa pada minit seterusnya yang dijana.</p>
+<textarea id="glossary" rows="14" style="font-family:var(--mono);font-size:.88rem"></textarea>
+<div class="actions" style="margin-top:.6rem"><button class="primary" id="save-glossary">Simpan glosari</button></div>
+
+<h2>Log audit</h2>
+<table class="list audit" id="audit"><thead><tr><th>Masa</th><th>Pengguna</th><th>Tindakan</th><th>Mesyuarat</th><th>Butiran</th></tr></thead><tbody></tbody></table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ralat{% endblock %}
+{% block main %}
+<div class="card">
+  <h1>{{ message }}</h1>
+  <p class="muted">Kod {{ status }}</p>
+  <p><a href="{{ base }}/">Kembali ke senarai mesyuarat</a></p>
+</div>
+{% endblock %}

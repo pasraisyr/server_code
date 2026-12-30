@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "http://ainux:8088",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

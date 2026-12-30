@@ -1,0 +1,92 @@
+@if (chromeless()) {
+  <router-outlet />
+} @else {
+  <div class="shell">
+    <mat-toolbar class="topbar">
+      @if (narrow()) {
+        <button
+          matIconButton
+          class="rail-toggle"
+          type="button"
+          (click)="toggleRail()"
+          aria-label="Buka navigasi / Open navigation"
+        >
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+
+      <a class="wordmark" routerLink="/ask">
+        <span class="wordmark-name">PTPTN<span class="wordmark-ai">AI</span></span>
+        <span class="wordmark-sub">Pangkalan Pengetahuan</span>
+      </a>
+
+      <span class="topbar-spacer"></span>
+
+      <button
+        class="health"
+        type="button"
+        (click)="loadHealth()"
+        [matTooltip]="healthTooltip()"
+        matTooltipPosition="below"
+        aria-label="Status sistem / System status"
+      >
+        @for (dot of healthDots(); track dot.key) {
+          <span class="health-dot" [class]="dot.state"></span>
+        }
+        <span class="health-label">Status</span>
+      </button>
+
+      @if (user(); as account) {
+        <button class="account" type="button" [matMenuTriggerFor]="accountMenu">
+          <span class="account-name">{{ account.full_name }}</span>
+          <span class="rag-pill" [class]="rolePill().cls">{{ rolePill().label }}</span>
+          <mat-icon class="account-caret">expand_more</mat-icon>
+        </button>
+        <mat-menu #accountMenu="matMenu">
+          <div class="account-head">
+            <span class="rag-mono">{{ account.username }}</span>
+          </div>
+          <button mat-menu-item type="button" (click)="changePassword()">
+            <mat-icon>password</mat-icon>
+            <span>Tukar kata laluan / Change password</span>
+          </button>
+          <button mat-menu-item type="button" (click)="signOut()">
+            <mat-icon>logout</mat-icon>
+            <span>Keluar / Sign out</span>
+          </button>
+        </mat-menu>
+      }
+    </mat-toolbar>
+
+    <mat-sidenav-container class="shell-body" [hasBackdrop]="narrow()">
+      <mat-sidenav
+        class="rail"
+        [mode]="narrow() ? 'over' : 'side'"
+        [opened]="railOpen()"
+        (openedChange)="onRailOpenedChange($event)"
+        [disableClose]="!narrow()"
+      >
+        <nav class="rail-nav" aria-label="Navigasi utama / Main navigation">
+          <span class="rag-eyebrow rail-eyebrow">Navigasi</span>
+          @for (item of navItems(); track item.path) {
+            <a
+              class="rail-item"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              (click)="onNavigate()"
+            >
+              <mat-icon class="rail-icon">{{ item.icon }}</mat-icon>
+              <span class="rail-text">{{ item.label }}</span>
+            </a>
+          }
+        </nav>
+      </mat-sidenav>
+
+      <mat-sidenav-content class="shell-content">
+        <div class="rag-page">
+          <router-outlet />
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+}

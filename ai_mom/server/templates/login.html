@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log masuk{% endblock %}
+{% block main %}
+<form class="card login" method="post" action="{{ base }}/login">
+  <img src="{{ base }}/static/logo-ptptn.png" alt="PTPTN">
+  <h1>Minit Mesyuarat</h1>
+  {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  <div class="field"><label for="u">Nama pengguna</label><input id="u" name="username" autocomplete="username" required autofocus></div>
+  <div class="field"><label for="p">Kata laluan</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="primary" type="submit">Log masuk</button>
+</form>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ meeting.title }}{% endblock %}
+{% block head %}<script src="{{ base }}/static/meeting.js" defer></script>{% endblock %}
+{% block main %}
+<div id="meeting" data-id="{{ meeting.id }}">
+  <div class="meeting-head">
+    <div>
+      <h1 id="m-title">{{ meeting.title }}</h1>
+      <div class="meta" id="m-meta"></div>
+    </div>
+    <span class="spacer"></span>
+    <div class="actions">
+      <a class="btn primary" id="dl-docx" href="{{ base }}/meetings/{{ meeting.id }}/minit.docx">Muat turun minit (.docx)</a>
+      <a class="btn" id="dl-txt" href="{{ base }}/meetings/{{ meeting.id }}/transkrip.txt">Transkrip (.txt)</a>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="minutes" aria-selected="true">Minit <span class="dot hidden"></span></button>
+    <button role="tab" data-tab="transcript" aria-selected="false">Transkrip <span class="dot hidden"></span></button>
+    <button role="tab" data-tab="info" aria-selected="false">Butiran <span class="dot hidden"></span></button>
+  </div>
+
+  <section id="tab-minutes" role="tabpanel">
+    <div class="toolbar actions">
+      <button class="primary" id="save-minutes" disabled>Simpan minit</button>
+      <button id="regen" title="Jana semula daripada transkrip semasa">Jana semula minit</button>
+      <span class="spacer"></span>
+      <span class="muted small" id="minutes-meta"></span>
+    </div>
+    <div id="semakan"></div>
+    <div id="minutes-body"><p class="muted">Minit belum tersedia.</p></div>
+  </section>
+
+  <section id="tab-transcript" role="tabpanel" class="hidden">
+    <div class="toolbar">
+      <audio id="audio" controls preload="metadata" src="{{ base }}/meetings/{{ meeting.id }}/media"></audio>
+      <div class="actions">
+        <button class="primary" id="save-transcript" disabled>Simpan transkrip</button>
+        <label class="small" style="font-weight:400;margin:0"><input type="checkbox" id="follow" checked> Ikut audio</label>
+        <span class="spacer"></span>
+        <input id="find" placeholder="Cari" style="width:10rem">
+        <input id="replace" placeholder="Ganti dengan" style="width:10rem">
+        <button id="replace-all">Ganti semua</button>
+      </div>
+    </div>
+    <h3>Nama penutur <span class="hint">nama ini digunakan dalam minit dan transkrip</span></h3>
+    <div class="speakers" id="speakers"></div>
+    <div id="segments"><p class="muted">Transkrip belum tersedia.</p></div>
+  </section>
+
+  <section id="tab-info" role="tabpanel" class="hidden">
+    <form id="info-form" class="card">
+      {% include "_info_fields.html" %}
+      <div class="actions" style="margin-top:1.25rem">
+        <button class="primary" type="submit" id="save-info" disabled>Simpan butiran</button>
+        <span class="muted small">Butiran kehadiran dan tarikh terus digunakan dalam .docx; tidak perlu jana semula.</span>
+        <span class="spacer"></span>
+        <button type="button" id="reprocess">Proses semula rakaman</button>
+        <button type="button" class="danger" id="delete">Padam mesyuarat</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+# Correct spellings the LLM should use for terms Whisper may mishear.
+# One per line; '#' lines are comments. Add unit names, systems and regular
+# attendees' names (with titles) here.
+PTPTN — Perbadanan Tabung Pendidikan Tinggi Nasional
+SSPN — Simpanan Pendidikan Nasional
+SSPN Prime
+SSPN Plus
+myPTPTN (aplikasi mudah alih)
+Ketua Pegawai Eksekutif (KPE)
+Lembaga Pengarah
+Kementerian Pendidikan Tinggi (KPT)
+Institusi Pendidikan Tinggi (IPT), IPTA, IPTS
+pinjaman, pembiayaan, bayaran balik, potongan gaji
+penjamin
+senarai hitam / sekatan perjalanan
+peminjam
+kempen hebahan
+Bahagian Teknologi Maklumat
+Unit Komunikasi Korporat
+# Istilah IT: dikekalkan dalam bahasa Inggeris seperti yang disebut.
+Cloudflare
+server, cloud, firewall
+front-end, back-end, API, UI
+staging, UAT, SIT, go-live, deploy
+direct debit (debit terus)

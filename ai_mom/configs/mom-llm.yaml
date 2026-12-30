@@ -1,0 +1,45 @@
+# mom-llm — Mesolitica Malaysian-Qwen2.5-32B-Instruct-FP8 writing minit mesyuarat.
+#
+# Launched by: mom-llm.service (scripts/24-install-mom-llm.sh)
+#
+# A second vLLM instance next to voice_chat's malaysian-voice (:8001). The 14B
+# there misattributed actions to agenda items in the first MoM tests; this is
+# the larger Malay-tuned model for the minutes comparison.
+#
+# Loopback only. The MoM worker is the only client.
+model: /AI-DATA/models/mesolitica/Malaysian-Qwen2.5-32B-Instruct-FP8
+served-model-name: mom-llm
+host: 127.0.0.1
+port: 8002
+
+# --- context + memory ------------------------------------------------------
+# 32768 is the checkpoint's max_position_embeddings (no rope_scaling). A MoM
+# reduce over a 2-hour meeting is ~12k tokens of notes + ~2k system prompt +
+# up to 8k output, so the full window is needed.
+max-model-len: 32768
+
+# GPU BUDGET — shared card (see voice_chat/configs/malaysian-voice.yaml for the
+# full table).
+#
+#   card usable                         94.0 GiB
+#   malaysian-voice (util 0.36)         33.8
+#   speech service                       7.4
+#   mom-llm  weights 32.0 (FP8)
+#            activations/graphs ~2
+#            KV cache ~9.2       ->     43.2  (util 0.46)
+#   mom-worker (Whisper + pyannote)     ~5
+#   headroom                            ~4.6
+#
+# KV maths: 2 * 64 layers * 8 kv-heads * 128 head-dim * 2 bytes = 256 KiB per
+# token, so ~9 GiB holds ~36k tokens: one full-length request. vLLM refuses to
+# start if KV cannot hold max-model-len, so 0.46 is the floor, not a guess.
+#
+# Start this AFTER voice-llm: vLLM checks free memory at startup.
+gpu-memory-utilization: 0.46
+
+# --- throughput ------------------------------------------------------------
+# The MoM worker runs one meeting at a time and map calls are sequential, so
+# a handful of sequences is plenty; it also keeps CUDA-graph capture small.
+max-num-seqs: 4
+# Map calls repeat the same system prompt, glossary and examples.
+enable-prefix-caching: true

@@ -1,0 +1,23 @@
+# Top-level dependencies of mom-env. Compile with scripts/19-lock-and-wheels.sh;
+# install from the lock (requirements.lock), never from this file.
+#
+# torch/torchaudio pinned to speech-env's build: known-good on this host's
+# driver (580) and the Mesolitica Whisper checkpoint.
+torch==2.13.0+cu130
+torchaudio==2.11.0+cu130
+transformers==5.15.0
+huggingface_hub
+av
+numpy
+httpx
+python-docx
+jiwer
+pytest
+# 4.x: in-memory waveforms work without torchcodec/ffmpeg (ptgpu2 has neither).
+pyannote.audio>=4
+# Phase 2 web app (server/)
+fastapi
+uvicorn
+jinja2
+itsdangerous
+python-multipart   # login form

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}{% if active %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block main %}
+<div class="actions" style="margin-bottom:1rem">
+  <h1>Mesyuarat</h1><span class="spacer"></span>
+  {% if user.role == 'admin' %}<span class="muted small">Pentadbir: semua mesyuarat dipaparkan</span>{% endif %}
+</div>
+{% if meetings %}
+<table class="list">
+  <thead><tr><th>Tajuk</th><th>Tarikh</th><th>Tempoh</th><th>Status</th>{% if user.role == 'admin' %}<th>Pemilik</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for m in meetings %}
+  <tr>
+    <td><a href="{{ base }}/meetings/{{ m.id }}">{{ m.title }}</a>{% if m.teams %} <span class="badge teams" title="Diimport secara automatik daripada Microsoft Teams">Teams</span>{% endif %}</td>
+    <td>{{ m.date or m.created[:10] }}</td>
+    <td>{% if m.duration %}{{ (m.duration / 60)|round|int }} min{% else %}–{% endif %}</td>
+    <td>
+      {% if m.state == 'running' %}<span class="badge running"><span class="spin"></span> {{ m.stage }}</span>
+      {% elif m.state == 'queued' %}<span class="badge queued">Dalam giliran</span>
+      {% elif m.state == 'failed' %}<span class="badge failed" title="{{ m.error }}">Gagal</span>
+      {% elif m.state == 'done' %}<span class="badge done">Siap untuk semakan</span>
+      {% else %}<span class="badge queued">Belum dimuat naik</span>{% endif %}
+    </td>
+    {% if user.role == 'admin' %}<td>{{ m.owner_name }}</td>{% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card empty">
+  <p>Belum ada mesyuarat.</p>
+  <a class="btn primary" href="{{ base }}/new">+ Muat naik rakaman mesyuarat</a>
+</div>
+{% endif %}
+{% endblock %}

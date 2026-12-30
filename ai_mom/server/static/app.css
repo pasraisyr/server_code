@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Minit Mesyuarat PTPTN — an editing desk for meeting secretaries.
+   Same family as voice_chat (midnight teal, amber accent) but on paper:
+   people spend long sessions correcting text here, so the work surface is
+   light and quiet, and the colour is kept for status and the header.
+   ========================================================================== */
+:root {
+  --ink-900: #08110F;
+  --ink-700: #10221F;
+  --ink-500: #1E403A;
+  --paper:   #F6F3EC;
+  --card:    #FFFFFF;
+  --text:    #1B2422;
+  --muted:   #66746F;
+  --line:    #E1DCD0;
+  --line-strong: #CFC8B8;
+  --gold:    #C98A1E;
+  --gold-soft: #F6E3BC;
+  --jade:    #2E8F72;
+  --jade-soft: #DDF1EA;
+  --clay:    #B8502F;
+  --clay-soft: #F8E1D8;
+  --focus:   #E9A93C;
+  --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--text);
+  font: 15px/1.55 var(--sans);
+}
+a { color: var(--ink-500); }
+h1 { font-size: 1.45rem; margin: 0 0 .25rem; line-height: 1.25; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 .6rem; }
+h3 { font-size: 1rem; margin: 0 0 .5rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.hidden { display: none !important; }
+
+/* --- header ------------------------------------------------------------- */
+header.top {
+  background: var(--ink-700);
+  color: #EFE7D6;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .55rem 1.25rem;
+  border-bottom: 3px solid var(--gold);
+}
+.brand { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; font-weight: 600; }
+.brand img { height: 34px; background: #fff; border-radius: 4px; padding: 2px 4px; }
+header nav { margin-left: auto; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+header nav a { color: #EFE7D6; text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+header nav .who { color: #C4BCA9; font-size: .9rem; }
+header nav .btn { color: var(--ink-900); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+/* --- controls ----------------------------------------------------------- */
+button, .btn {
+  font: inherit; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
+  padding: .45rem .9rem; border-radius: var(--radius);
+  text-decoration: none; display: inline-flex; align-items: center; gap: .35rem;
+  white-space: nowrap;
+}
+button:hover, .btn:hover { border-color: var(--ink-500); }
+button.primary, .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--ink-900); font-weight: 600; }
+button.primary:hover, .btn.primary:hover { background: #B67B15; }
+button.danger { color: var(--clay); border-color: #E3B5A6; }
+button.link { background: none; border: none; color: inherit; padding: 0; text-decoration: underline; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: .25rem; }
+input[type=text], input[type=password], input[type=date], input[type=number], input:not([type]), select, textarea {
+  font: inherit; width: 100%;
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  background: #fff; color: var(--text); padding: .45rem .6rem;
+}
+textarea { resize: vertical; line-height: 1.5; }
+.hint { font-weight: 400; color: var(--muted); font-size: .82rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem 1.25rem; }
+.grid .wide { grid-column: 1 / -1; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+.notice { border-radius: var(--radius); padding: .7rem 1rem; margin: 0 0 1rem; border: 1px solid; }
+.notice.warn { background: var(--gold-soft); border-color: #E6C88B; }
+.notice.error { background: var(--clay-soft); border-color: #E3B5A6; }
+.notice.ok { background: var(--jade-soft); border-color: #A9D9C8; }
+
+/* --- list ---------------------------------------------------------------- */
+table.list { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+table.list th, table.list td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.list th { background: #EFEBE1; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+table.list tr:last-child td { border-bottom: none; }
+table.list td a { font-weight: 600; text-decoration: none; }
+table.list td a:hover { text-decoration: underline; }
+.empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+.badge { display: inline-block; font-size: .8rem; padding: .1rem .55rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.queued  { background: #EFEBE1; border-color: var(--line-strong); color: var(--muted); }
+.badge.running { background: var(--gold-soft); border-color: #E6C88B; color: #6E4A08; }
+.badge.done    { background: var(--jade-soft); border-color: #A9D9C8; color: #1E6B54; }
+.badge.failed  { background: var(--clay-soft); border-color: #E3B5A6; color: #8A3418; }
+.badge.teams   { background: #E6E8F6; border-color: #C3C8EA; color: #3D4596; font-size: .72rem; vertical-align: .1em; }
+.spin { display: inline-block; width: .8em; height: .8em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -.1em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- login --------------------------------------------------------------- */
+.login { max-width: 380px; margin: 4rem auto; }
+.login img { display: block; height: 64px; margin: 0 auto 1rem; }
+.login h1 { text-align: center; margin-bottom: 1.25rem; }
+.login .field { margin-bottom: 1rem; }
+.login button { width: 100%; justify-content: center; }
+
+/* --- upload -------------------------------------------------------------- */
+.drop { border: 2px dashed var(--line-strong); border-radius: 10px; padding: 1.5rem; text-align: center; background: #FBFAF6; }
+.drop.over { border-color: var(--gold); background: var(--gold-soft); }
+.drop strong { display: block; margin-bottom: .25rem; }
+progress { width: 100%; height: 10px; accent-color: var(--gold); }
+
+/* --- meeting page ---------------------------------------------------------- */
+.meeting-head { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1rem; }
+.meeting-head .meta { color: var(--muted); font-size: .9rem; }
+.status { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 1rem; }
+
+.tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line-strong); margin-bottom: 1rem; }
+.tabs button { border: none; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: .55rem 1rem; color: var(--muted); font-weight: 600; }
+.tabs button[aria-selected=true] { color: var(--text); border-bottom-color: var(--gold); }
+.tabs button .dot { width: .5rem; height: .5rem; background: var(--gold); border-radius: 50%; display: inline-block; }
+
+.toolbar { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: .6rem 0; border-bottom: 1px solid var(--line); margin-bottom: .75rem; }
+.toolbar audio { width: 100%; height: 36px; margin-bottom: .5rem; }
+
+/* transcript */
+.speakers { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5rem .9rem; margin-bottom: 1rem; }
+.speakers .sp { display: flex; align-items: center; gap: .5rem; }
+.speakers .sp span { font-family: var(--mono); font-size: .8rem; color: var(--muted); min-width: 5.5rem; }
+.seg { display: grid; grid-template-columns: 4.8rem 11rem 1fr; align-items: start; gap: .6rem; padding: .45rem .5rem; border-radius: 6px; border-left: 3px solid transparent; }
+.seg:hover { background: #FBFAF6; }
+.seg.now { background: var(--gold-soft); border-left-color: var(--gold); }
+.seg .ts { font-family: var(--mono); font-size: .82rem; padding: .3rem .4rem; justify-content: center; }
+.seg select { font-size: .88rem; padding: .3rem .4rem; }
+.seg textarea { border-color: transparent; background: transparent; padding: .3rem .4rem; resize: none; overflow: hidden; }
+.seg textarea:hover { border-color: var(--line); }
+.seg textarea:focus { border-color: var(--line-strong); background: #fff; }
+@media (max-width: 760px) {
+  .seg { grid-template-columns: 4.5rem 1fr; }
+  .seg textarea { grid-column: 1 / -1; }
+}
+
+/* minutes */
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.item-head { display: flex; gap: .6rem; align-items: center; margin-bottom: .75rem; }
+.item-head .num { font-weight: 700; font-size: 1.1rem; min-width: 1.6rem; }
+.item-head input { font-weight: 600; }
+.item-head button { padding: .3rem .55rem; }
+.item .field { margin-bottom: .75rem; }
+table.actions-t { width: 100%; border-collapse: collapse; }
+table.actions-t th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 600; padding: 0 .3rem .25rem; }
+table.actions-t td { padding: .2rem .3rem; vertical-align: top; }
+table.actions-t td:last-child { width: 1%; }
+table.actions-t textarea { min-height: 2.4rem; }
+
+.toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--ink-700); color: #EFE7D6; padding: .6rem 1.1rem; border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0,0,0,.2); z-index: 50; max-width: 90vw; }
+.toast.error { background: var(--clay); color: #fff; }
+
+/* admin */
+.audit td { font-size: .85rem; }
+.audit td:first-child { white-space: nowrap; font-family: var(--mono); font-size: .78rem; }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Minit Mesyuarat{% endblock %} · PTPTN</title>
+<link rel="icon" href="{{ base }}/static/favicon-ptptn.png">
+<link rel="stylesheet" href="{{ base }}/static/app.css">
+<script>window.MOM_BASE = {{ base|tojson }};</script>
+<script src="{{ base }}/static/common.js" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ base }}/"><img src="{{ base }}/static/logo-ptptn.png" alt="PTPTN"><span>Minit Mesyuarat</span></a>
+  {% if user %}
+  <nav>
+    <a href="{{ base }}/">Senarai mesyuarat</a>
+    {% if user.role == 'admin' %}<a href="{{ base }}/admin">Pentadbir</a>{% endif %}
+    <a class="btn primary" href="{{ base }}/new">+ Mesyuarat baharu</a>
+    <span class="who">{{ user.name }}</span>
+    <button class="link" id="logout" type="button">Log keluar</button>
+  </nav>
+  {% endif %}
+</header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

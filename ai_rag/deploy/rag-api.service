@@ -1,0 +1,17 @@
+[Unit]
+Description=RAG API (FastAPI + Angular bundle) on :8088
+After=network-online.target postgresql.service rag-embed.service
+Wants=network-online.target postgresql.service rag-embed.service
+
+[Service]
+Type=simple
+User=ramizal
+Group=ramizal
+WorkingDirectory=/opt/rag/backend
+EnvironmentFile=/opt/rag/.env
+ExecStart=/opt/rag/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8088 --workers 2 --proxy-headers
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

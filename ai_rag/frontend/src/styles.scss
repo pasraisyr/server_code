@@ -1,0 +1,307 @@
+// PTPTN AI — global design system.
+//
+// Aesthetic direction: institutional editorial. Warm paper surfaces, deep teal ink,
+// hairline rules instead of drop shadows, generous leading, small-caps letterspaced
+// section labels, monospace for numbers and citation markers.
+//
+// Angular Material is themed through `mat.theme()`; the built-in palettes cannot express
+// the deep-teal accent, so the mixin stays minimal (cyan is the nearest hue) and the
+// `--mat-sys-*` variables that actually carry colour, corner radius and elevation are
+// re-pointed at the `--rag-*` tokens below.
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: (
+          'IBM Plex Sans',
+          system-ui,
+          sans-serif,
+        ),
+        brand-family: (
+          'Fraunces',
+          'Iowan Old Style',
+          Georgia,
+          serif,
+        ),
+        bold-weight: 600,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+
+  // ------------------------------------------------------------------ rag tokens
+  --rag-paper: #f6f3ec;
+  --rag-paper-raised: #fffdf8;
+  --rag-ink: #16211f;
+  --rag-ink-soft: #4a5754;
+  --rag-accent: #0f5d63;
+  --rag-accent-soft: #d7e5e4;
+  --rag-warm: #a2560f;
+  --rag-line: #d8d2c4;
+  --rag-ok: #1f6b3a;
+  --rag-warn: #8a5a00;
+  --rag-bad: #94331f;
+  --rag-display-font: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --rag-body-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --rag-mono-font: 'IBM Plex Mono', ui-monospace, monospace;
+  --rag-radius: 4px;
+
+  // ------------------------------------------------- material system overrides
+  --mat-sys-primary: var(--rag-accent);
+  --mat-sys-on-primary: #fffdf8;
+  --mat-sys-primary-container: var(--rag-accent-soft);
+  --mat-sys-on-primary-container: #062a2d;
+  --mat-sys-inverse-primary: #8fc4c6;
+  --mat-sys-secondary: var(--rag-ink-soft);
+  --mat-sys-on-secondary: #fffdf8;
+  --mat-sys-secondary-container: #e6e1d4;
+  --mat-sys-on-secondary-container: var(--rag-ink);
+  --mat-sys-tertiary: var(--rag-warm);
+  --mat-sys-on-tertiary: #fffdf8;
+  --mat-sys-tertiary-container: #f2e0cd;
+  --mat-sys-on-tertiary-container: #3d1f02;
+
+  --mat-sys-background: var(--rag-paper);
+  --mat-sys-on-background: var(--rag-ink);
+  --mat-sys-surface: var(--rag-paper);
+  --mat-sys-surface-dim: #e9e4d9;
+  --mat-sys-surface-bright: var(--rag-paper-raised);
+  --mat-sys-surface-container-lowest: var(--rag-paper-raised);
+  --mat-sys-surface-container-low: var(--rag-paper-raised);
+  --mat-sys-surface-container: #f2eee5;
+  --mat-sys-surface-container-high: #ece7dc;
+  --mat-sys-surface-container-highest: #e6e1d5;
+  --mat-sys-surface-variant: #eae5d9;
+  --mat-sys-on-surface: var(--rag-ink);
+  --mat-sys-on-surface-variant: var(--rag-ink-soft);
+  --mat-sys-inverse-surface: #22302d;
+  --mat-sys-inverse-on-surface: #f1ede3;
+  // Control boundaries (form-field outlines) need 3:1 against paper — 3.4:1 here.
+  --mat-sys-outline: #8b8271;
+  --mat-sys-outline-variant: var(--rag-line);
+  --mat-sys-error: var(--rag-bad);
+  --mat-sys-on-error: #fffdf8;
+  --mat-sys-error-container: #f6ded7;
+  --mat-sys-on-error-container: #4a1409;
+  --mat-sys-scrim: #101917;
+  --mat-sys-shadow: #101917;
+
+  // Square-ish corners: the only round things are citation chips and status pills.
+  --mat-sys-corner-extra-small: var(--rag-radius);
+  --mat-sys-corner-small: var(--rag-radius);
+  --mat-sys-corner-medium: var(--rag-radius);
+  --mat-sys-corner-large: 6px;
+  --mat-sys-corner-large-increased: 6px;
+  --mat-sys-corner-extra-large: 6px;
+
+  // Hairlines instead of Material's stacked drop shadows.
+  --mat-sys-level0: none;
+  --mat-sys-level1: 0 1px 0 0 rgb(22 33 31 / 8%);
+  --mat-sys-level2: 0 1px 2px 0 rgb(22 33 31 / 14%);
+  --mat-sys-level3: 0 6px 20px -12px rgb(22 33 31 / 30%);
+  --mat-sys-level4: 0 10px 28px -14px rgb(22 33 31 / 32%);
+  --mat-sys-level5: 0 14px 36px -16px rgb(22 33 31 / 34%);
+}
+
+body {
+  color-scheme: light;
+  margin: 0;
+  min-height: 100%;
+  color: var(--rag-ink);
+  font: var(--mat-sys-body-medium);
+  font-family: var(--rag-body-font);
+  // A policy brief reads at 15px, not Material's 14px; components keep their own tokens.
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  background-color: var(--rag-paper);
+  // Paper grain: two barely-there rules, one horizontal thread, one vertical.
+  background-image:
+    repeating-linear-gradient(0deg, rgb(22 33 31 / 2.2%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(22 33 31 / 1.4%) 0 1px, transparent 1px 7px);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--rag-display-font);
+  font-weight: 600;
+  font-variation-settings:
+    'SOFT' 0,
+    'WONK' 0;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--rag-ink);
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+}
+
+p {
+  margin: 0 0 0.85rem;
+}
+
+a {
+  color: var(--rag-accent);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rag-accent);
+  outline-offset: 2px;
+}
+
+// ------------------------------------------------------------------ shared classes
+
+.rag-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.rag-eyebrow {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-family: var(--rag-body-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rag-ink-soft);
+}
+
+.rag-card {
+  background: var(--rag-paper-raised);
+  border: 1px solid var(--rag-line);
+  border-radius: var(--rag-radius);
+  padding: 1.15rem 1.25rem;
+}
+
+.rag-toolbar-row {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.rag-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 168px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--rag-ink-soft);
+  font-size: 0.94rem;
+}
+
+.rag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.6rem;
+  border: 1px solid var(--rag-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rag-ink) 4%, transparent);
+  color: var(--rag-ink-soft);
+  font-family: var(--rag-mono-font);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &.is-ok {
+    color: var(--rag-ok);
+    border-color: color-mix(in srgb, var(--rag-ok) 42%, var(--rag-line));
+    background: color-mix(in srgb, var(--rag-ok) 8%, transparent);
+  }
+
+  &.is-warn {
+    color: var(--rag-warn);
+    border-color: color-mix(in srgb, var(--rag-warn) 42%, var(--rag-line));
+    background: color-mix(in srgb, var(--rag-warn) 8%, transparent);
+  }
+
+  &.is-bad {
+    color: var(--rag-bad);
+    border-color: color-mix(in srgb, var(--rag-bad) 42%, var(--rag-line));
+    background: color-mix(in srgb, var(--rag-bad) 8%, transparent);
+  }
+
+  &.is-busy {
+    color: var(--rag-accent);
+    border-color: color-mix(in srgb, var(--rag-accent) 42%, var(--rag-line));
+    background: color-mix(in srgb, var(--rag-accent) 8%, transparent);
+  }
+}
+
+.rag-mono {
+  font-family: var(--rag-mono-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88em;
+  letter-spacing: -0.01em;
+}
+
+// ------------------------------------------------- material component refinements
+
+.mat-mdc-table,
+.mat-mdc-card {
+  background: var(--rag-paper-raised);
+}
+
+.mat-mdc-header-cell {
+  font-family: var(--rag-body-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rag-ink-soft);
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: color-mix(in srgb, var(--rag-accent) 4%, transparent);
+}
+
+.mat-mdc-dialog-surface,
+.mat-mdc-menu-panel {
+  border: 1px solid var(--rag-line);
+}
+
+.mat-mdc-dialog-title {
+  font-family: var(--rag-display-font) !important;
+  letter-spacing: -0.01em;
+}
+
+.mdc-button {
+  letter-spacing: 0.01em;
+}

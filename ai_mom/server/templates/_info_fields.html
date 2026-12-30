@@ -1,0 +1,17 @@
+{# Meeting details, shared by the upload page and the Butiran tab. #}
+<div class="grid">
+  <div class="wide"><label for="f-title">Tajuk mesyuarat *</label><input id="f-title" name="title" required placeholder="Mesyuarat Jawatankuasa …"></div>
+  <div><label for="f-number">Bilangan <span class="hint">cth. Bil. 3/2026</span></label><input id="f-number" name="number"></div>
+  <div><label for="f-date">Tarikh <span class="hint">cth. 28 Oktober 2026</span></label><input id="f-date" name="date"></div>
+  <div><label for="f-time">Masa <span class="hint">cth. 10.00 pagi – 12.00 tengah hari</span></label><input id="f-time" name="time"></div>
+  <div><label for="f-place">Tempat</label><input id="f-place" name="place" value="Microsoft Teams"></div>
+  <div><label for="f-chair">Pengerusi</label><input id="f-chair" name="chair"></div>
+  <div><label for="f-secretary">Disediakan oleh (urus setia)</label><input id="f-secretary" name="secretary"></div>
+  <div><label for="f-present">Hadir <span class="hint">satu nama setiap baris</span></label><textarea id="f-present" name="present" rows="5"></textarea></div>
+  <div><label for="f-guests">Turut hadir</label><textarea id="f-guests" name="guests" rows="5"></textarea></div>
+  <div><label for="f-absent">Tidak hadir (dengan maaf)</label><textarea id="f-absent" name="absent" rows="5"></textarea></div>
+  <div class="wide"><label for="f-agenda">Agenda rasmi <span class="hint">pilihan, satu item setiap baris; minit akan disusun mengikut agenda ini</span></label><textarea id="f-agenda" name="agenda" rows="4"></textarea></div>
+  <div><label for="f-lang">Bahasa minit</label><select id="f-lang" name="lang"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></div>
+  <div><label for="f-num_speakers">Bilangan penutur <span class="hint">pilihan, jika diketahui</span></label><input id="f-num_speakers" name="num_speakers" type="number" min="1" max="30"></div>
+  <div><label><input type="checkbox" id="f-diarize" name="diarize" checked> Kenal pasti penutur</label><span class="hint">Asingkan ucapan mengikut penutur (Penutur 1, 2, …).</span></div>
+</div>

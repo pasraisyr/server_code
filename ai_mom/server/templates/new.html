@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Mesyuarat baharu{% endblock %}
+{% block head %}<script src="{{ base }}/static/new.js" defer></script>{% endblock %}
+{% block main %}
+<h1>Mesyuarat baharu</h1>
+<p class="muted">Muat naik rakaman Teams (MP4) atau fail audio. Transkrip dan draf minit akan dijana di pelayan PTPTN; tiada data dihantar ke luar.</p>
+<form id="new-form" class="card" data-max-mb="{{ max_mb }}">
+  <div class="drop" id="drop">
+    <strong>Seret fail rakaman ke sini</strong>
+    <span class="muted small">atau</span>
+    <input type="file" id="file" accept="{{ accept }},audio/*,video/*" required>
+    <div class="muted small" id="file-info">MP4, M4A, MP3, WAV, WEBM … sehingga {{ max_mb }} MB</div>
+  </div>
+  <h2>Butiran mesyuarat</h2>
+  {% include "_info_fields.html" %}
+  <div id="upload" class="hidden" style="margin-top:1.25rem">
+    <progress id="bar" max="100" value="0"></progress>
+    <div class="muted small" id="bar-text"></div>
+  </div>
+  <div class="actions" style="margin-top:1.25rem">
+    <button class="primary" type="submit" id="submit">Muat naik dan proses</button>
+    <a href="{{ base }}/">Batal</a>
+  </div>
+</form>
+{% endblock %}
